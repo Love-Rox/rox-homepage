@@ -30,6 +30,16 @@
       "icon": "🎨",
       "title": "モダンUI",
       "description": "Waku、React Aria Components、Tailwind CSS v4で構築された美しくアクセシブルなインターフェース。"
+    },
+    {
+      "icon": "📡",
+      "title": "リアルタイムなタイムライン",
+      "description": "WebSocketでノートとリアクションがその場で届く。リモートの投稿も、引用先のリアクションも。"
+    },
+    {
+      "icon": "🛡️",
+      "title": "安全な連合",
+      "description": "HTTP Signaturesを厳密に検証し、署名者とアクターを紐付けてなりすましを防ぐ。"
     }
   ]
 }

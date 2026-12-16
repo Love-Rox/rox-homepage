@@ -106,17 +106,17 @@ rox/
 
 ### バックエンド
 
-- **ランタイム**: Bun 1.x
+- **ランタイム**: Bun 1.4.x
 - **言語**: TypeScript 7.x（ネイティブコンパイラ）
-- **フレームワーク**: Hono 4.x
+- **フレームワーク**: Hono 5.x
 - **ORM**: Drizzle ORM 0.45.x
 - **キュー**: Dragonfly / BullMQ
 - **コード品質**: oxc（vite-plus / `vp`）
 
 ### フロントエンド
 
-- **フレームワーク**: Waku 1.0.0-beta
-- **状態管理**: Jotai 2.x
+- **フレームワーク**: Waku 1.0.0-rc
+- **状態管理**: Jotai 3.x
 - **UIコンポーネント**: React Aria Components 1.x
 - **スタイリング**: Tailwind CSS v4
 - **国際化**: Lingui 6.x

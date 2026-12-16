@@ -270,6 +270,22 @@ STATS_LOG_INTERVAL_MS=3600000
 >
 > When using Dragonfly, start it with `--default_lua_flags=allow-undeclared-keys` so BullMQ works. Without it, jobs fail with `script tried accessing undeclared key`. Also avoid `--cache_mode=true`: it can evict pending delivery jobs when memory fills up.
 
+### Charts (Time-Series Statistics, Optional)
+
+An optional subsystem that records statistics for users, notes, active users, federation and drive usage as hourly and daily snapshots. It's disabled by default.
+
+```bash
+# Enable the charts subsystem (default: false)
+CHARTS_ENABLED=false
+
+# Storage backend: auto | postgres | timescale (default: auto)
+# - auto:      detect the TimescaleDB extension at startup and use it if available,
+#              otherwise fall back to plain PostgreSQL
+# - postgres:  always use plain PostgreSQL tables
+# - timescale: always use TimescaleDB (requires the extension to be installed)
+CHARTS_BACKEND=auto
+```
+
 ### Web Push Notifications (VAPID)
 
 Generate VAPID keys with:
@@ -388,7 +404,13 @@ NODE_ENV=development
 LOG_LEVEL=debug
 URL=http://localhost:3000
 ENABLE_REGISTRATION=true
+
+# Allow fetches to private addresses, only when you run several instances
+# locally or inside a cluster to test federation (never set this in production)
+# ALLOW_PRIVATE_NETWORK_FETCH=true
 ```
+
+When Rox fetches external URLs, it refuses private IP addresses and loopback. `ALLOW_PRIVATE_NETWORK_FETCH=true` lifts that restriction for development.
 
 ### Production
 
@@ -440,4 +462,5 @@ redis-cli -u $REDIS_URL ping
 
 | Date       | Changes                                                                                                               |
 | ---------- | --------------------------------------------------------------------------------------------------------------------- |
+| 2026-12-16 | Added charts (`CHARTS_ENABLED` / `CHARTS_BACKEND`) and the development-only `ALLOW_PRIVATE_NETWORK_FETCH`             |
 | 2025-12-10 | Updated to match current .env.example: Added OAuth providers, VAPID, file upload config, simplified URL configuration |

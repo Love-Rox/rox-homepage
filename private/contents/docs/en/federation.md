@@ -29,6 +29,16 @@ Rox supports the following ActivityPub activities:
 - `Announce` (Renote/Boost)
 - `Update` (Profile updates)
 
+## Security
+
+Rox validates incoming activities as follows:
+
+- **HTTP Signatures**: Every request to the inbox has its signature verified. The `keyId` format is checked, and the signing key is tied to the actor that owns it
+- **Actor match**: Activities whose `actor` doesn't match the verified key owner are rejected
+- **Origin checks**: For `Create` and `Announce`, the embedded object must come from the same server as the sender
+- **Visibility**: Followers-only notes and DMs are only returned to those allowed to see them. A GET for a followers-only note from another server returns 404
+- **Outbound fetches**: Remote fetches refuse private IP addresses and loopback, and every redirect target is checked again
+
 ## Configuration
 
 Federation is enabled by default but can be configured in your `.env` file.

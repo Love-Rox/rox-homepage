@@ -105,17 +105,17 @@ rox/
 
 ### Backend
 
-- **Runtime**: Bun 1.x
+- **Runtime**: Bun 1.4.x
 - **Language**: TypeScript 7.x (native compiler)
-- **Framework**: Hono 4.x
+- **Framework**: Hono 5.x
 - **ORM**: Drizzle ORM 0.45.x
 - **Queue**: Dragonfly / BullMQ
 - **Code Quality**: oxc (vite-plus / `vp`)
 
 ### Frontend
 
-- **Framework**: Waku 1.0.0-beta
-- **State Management**: Jotai 2.x
+- **Framework**: Waku 1.0.0-rc
+- **State Management**: Jotai 3.x
 - **UI Components**: React Aria Components 1.x
 - **Styling**: Tailwind CSS v4
 - **Internationalization**: Lingui 6.x
