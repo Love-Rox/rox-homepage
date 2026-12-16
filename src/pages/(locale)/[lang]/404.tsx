@@ -21,7 +21,7 @@ const notFoundData = {
   },
 };
 
-export default async function NotFoundPage({ lang }: PageProps<"/[lang]/404">) {
+export default async function NotFoundPage({ params: { lang } }: PageProps<"/[lang]/404">) {
   const locale = (lang as "en" | "ja") || "en";
   const data = notFoundData[locale];
 

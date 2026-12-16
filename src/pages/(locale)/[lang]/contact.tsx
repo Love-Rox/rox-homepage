@@ -10,7 +10,7 @@ const contactLang = {
   ja: contactLangJa,
 };
 
-export default async function ContactPage({ lang }: PageProps<"/[lang]/contact">) {
+export default async function ContactPage({ params: { lang } }: PageProps<"/[lang]/contact">) {
   const locale = (lang as "en" | "ja") || "en";
   const content = contactLang[locale];
 

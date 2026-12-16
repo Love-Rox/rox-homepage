@@ -28,7 +28,7 @@ export const VersionBadge = ({ stableLabel, prereleaseLabel }: VersionBadgeProps
 
   useEffect(() => {
     fetch("/api/releases")
-      .then((res) => res.json())
+      .then((res) => res.json() as Promise<ReleaseInfo>)
       .then((data) => {
         setReleaseInfo(data);
         setLoading(false);
