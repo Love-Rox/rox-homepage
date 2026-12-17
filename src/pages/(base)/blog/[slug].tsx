@@ -1,3 +1,4 @@
+import type { PageProps } from "waku/router";
 import { Meta } from "@/components/global/meta";
 import {
   ClientLanguageRedirect,
@@ -5,11 +6,9 @@ import {
 } from "@/components/common/LanguageRedirect";
 import { loadMarkdownBySlug } from "@/lib/markdown-loader";
 
-interface CommonBlogPageProps {
-  slug?: string;
-}
-
-export default async function BlogSlugRedirectPage({ slug }: CommonBlogPageProps) {
+export default async function BlogSlugRedirectPage({
+  params: { slug },
+}: PageProps<"/blog/[slug]">) {
   const targetPath = slug ? `/blog/${slug}` : "/blog";
 
   // Read the post from EN first, fall back to JA, so the shareable common URL

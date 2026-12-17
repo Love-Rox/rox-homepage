@@ -10,7 +10,7 @@ const assetsLangData = {
   ja: assetsLangJa,
 };
 
-export default async function AssetsPage({ lang }: PageProps<"/[lang]/assets">) {
+export default async function AssetsPage({ params: { lang } }: PageProps<"/[lang]/assets">) {
   const locale = (lang as keyof typeof assetsLangData) || "en";
   const content = assetsLangData[locale];
 

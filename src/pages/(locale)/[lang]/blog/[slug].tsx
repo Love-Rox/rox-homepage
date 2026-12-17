@@ -22,7 +22,9 @@ const blogIndexData = {
   },
 };
 
-export default async function BlogPostPage({ lang, slug }: PageProps<"/[lang]/blog/[slug]">) {
+export default async function BlogPostPage({
+  params: { lang, slug },
+}: PageProps<"/[lang]/blog/[slug]">) {
   const locale = (lang as "en" | "ja") || "en";
   const indexData = blogIndexData[locale];
   const content = await loadMarkdownBySlug("blog", slug, locale);

@@ -1,3 +1,4 @@
+import type { PageProps } from "waku/router";
 import { Meta } from "@/components/global/meta";
 import {
   ClientLanguageRedirect,
@@ -5,11 +6,9 @@ import {
 } from "@/components/common/LanguageRedirect";
 import { loadMarkdownBySlug } from "@/lib/markdown-loader";
 
-interface CommonDocsPageProps {
-  slug?: string;
-}
-
-export default async function DocsSlugRedirectPage({ slug }: CommonDocsPageProps) {
+export default async function DocsSlugRedirectPage({
+  params: { slug },
+}: PageProps<"/docs/[slug]">) {
   const targetPath = slug ? `/docs/${slug}` : "/docs";
 
   const content = slug

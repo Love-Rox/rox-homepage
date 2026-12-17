@@ -12,7 +12,7 @@ const docsLangData = {
   ja: docs_ja,
 };
 
-export default async function DocsIndexPage({ lang }: PageProps<"/[lang]/docs">) {
+export default async function DocsIndexPage({ params: { lang } }: PageProps<"/[lang]/docs">) {
   const locale = (lang as keyof typeof docsLangData) || "en";
   const content = docsLangData[locale];
 

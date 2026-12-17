@@ -250,7 +250,7 @@ Every page verified at **320 / 375 / 414 / 768 px**.
   or CTAs.
 - Image-bearing grid tracks use `minmax(0, 1fr)`, never bare `1fr`.
 - Display headings wrap inside long words: `overflow-wrap: anywhere;
-min-width: 0`.
+  min-width: 0`.
 - Section heads collapse to one column.
 - All hit targets ≥ 44 × 44 px below 40 rem.
 

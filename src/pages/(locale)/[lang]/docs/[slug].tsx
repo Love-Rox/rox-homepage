@@ -18,7 +18,9 @@ const docsStructure = {
   ja: docs_ja,
 };
 
-export default async function DocsPage({ lang, slug }: PageProps<"/[lang]/docs/[slug]">) {
+export default async function DocsPage({
+  params: { lang, slug },
+}: PageProps<"/[lang]/docs/[slug]">) {
   const locale = (lang as "en" | "ja") || "en";
   const content = await loadMarkdownBySlug("docs", slug || "", locale);
   const structure = docsStructure[locale];

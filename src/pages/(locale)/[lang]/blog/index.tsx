@@ -16,7 +16,7 @@ const blogIndexData = {
   },
 };
 
-export default async function BlogIndexPage({ lang }: PageProps<"/[lang]/blog">) {
+export default async function BlogIndexPage({ params: { lang } }: PageProps<"/[lang]/blog">) {
   const locale = (lang as "en" | "ja") || "en";
   const indexData = blogIndexData[locale];
 

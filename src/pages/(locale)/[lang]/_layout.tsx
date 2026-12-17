@@ -3,7 +3,7 @@ import "@/styles.css";
 import type { ReactNode } from "react";
 import { Footer } from "@/components/global/footer";
 import { Header } from "@/components/global/header";
-import { unstable_getRequest } from "waku/router/server";
+import { getRequest } from "waku/router/server";
 import {
   WebSiteSchema,
   OrganizationSchema,
@@ -35,7 +35,8 @@ export default async function RootLayout(props: LayoutProps) {
   // The URL sniff is a fallback only. waku 1.0.0-beta.2 replaced the
   // context-storage API with handler interceptors (wakujs/waku#2118) —
   // `unstable_getContext()` from "waku/server" became
-  // `unstable_getRequest()` from "waku/router/server" — but *both* throw
+  // `unstable_getRequest()` from "waku/router/server", stabilized as
+  // `getRequest()` in 1.0.0-rc — but these throw
   // rather than returning undefined when called outside a request-scoped
   // render, which is the case for this layout under `waku dev`. Hence the
   // guard: an unguarded call 500s every locale route locally.
@@ -74,9 +75,9 @@ export default async function RootLayout(props: LayoutProps) {
 /** Locale from the request URL, or undefined when no request scope exists. */
 const sniffLangFromRequest = (): "en" | "ja" | undefined => {
   try {
-    return unstable_getRequest()
+    return getRequest()
       .url.split("/")
-      .find((part) => part === "en" || part === "ja") as "en" | "ja" | undefined;
+      .find((part: string) => part === "en" || part === "ja") as "en" | "ja" | undefined;
   } catch {
     return undefined;
   }
