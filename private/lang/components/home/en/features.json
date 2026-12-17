@@ -30,6 +30,16 @@
       "icon": "🎨",
       "title": "Modern UI",
       "description": "Built with Waku, React Aria Components, and Tailwind CSS v4 for a beautiful, accessible interface."
+    },
+    {
+      "icon": "📡",
+      "title": "Real-Time Timelines",
+      "description": "Notes and reactions arrive over WebSocket as they happen, including remote posts and reactions on quoted notes."
+    },
+    {
+      "icon": "🛡️",
+      "title": "Secure Federation",
+      "description": "Strict HTTP Signatures validation ties every signer to its actor to stop impersonation."
     }
   ]
 }

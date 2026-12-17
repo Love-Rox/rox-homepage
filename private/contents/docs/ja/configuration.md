@@ -247,6 +247,21 @@ STATS_LOG_INTERVAL_MS=3600000
 >
 > Dragonflyを使う場合は、BullMQが動作するよう起動オプションに `--default_lua_flags=allow-undeclared-keys` を指定してください。指定しないとジョブが `script tried accessing undeclared key` で失敗します。 また `--cache_mode=true` は付けないでください。メモリが上限に達したときに配信待ちのジョブが追い出されることがあります。
 
+### チャート（時系列の統計、オプション）
+
+ユーザー数・ノート数・アクティブユーザー・連合・ドライブの統計を、1 時間ごと・1 日ごとのスナップショットとして記録する機能です。デフォルトでは無効です。
+
+```bash
+# チャート機能を有効化（デフォルト: false）
+CHARTS_ENABLED=false
+
+# 保存先: auto | postgres | timescale（デフォルト: auto）
+# - auto:      起動時に TimescaleDB 拡張を検出し、あれば使い、なければ通常の PostgreSQL を使う
+# - postgres:  常に通常の PostgreSQL のテーブルを使う
+# - timescale: 常に TimescaleDB を使う（拡張のインストールが必要）
+CHARTS_BACKEND=auto
+```
+
 ### Webプッシュ通知（VAPID）
 
 VAPIDキーを生成:
@@ -358,7 +373,13 @@ NODE_ENV=development
 LOG_LEVEL=debug
 URL=http://localhost:3000
 ENABLE_REGISTRATION=true
+
+# ローカルやクラスター内で複数のインスタンスを立てて連合を試すときだけ、
+# プライベートアドレスへの取得を許可する（本番では設定しないこと）
+# ALLOW_PRIVATE_NETWORK_FETCH=true
 ```
+
+Rox は外部の URL を取得するとき、プライベート IP アドレスやループバックへのアクセスを拒否します。`ALLOW_PRIVATE_NETWORK_FETCH=true` はこの制限を外す開発用の設定です。
 
 ### 本番環境
 
@@ -410,4 +431,5 @@ redis-cli -u $REDIS_URL ping
 
 | 日付       | 変更内容                                                                                                    |
 | ---------- | ----------------------------------------------------------------------------------------------------------- |
+| 2026-12-16 | チャート（`CHARTS_ENABLED` / `CHARTS_BACKEND`）と開発用の `ALLOW_PRIVATE_NETWORK_FETCH` を追加              |
 | 2025-12-10 | 現在の.env.exampleに合わせて更新: OAuthプロバイダー、VAPID、ファイルアップロード設定、URL設定の簡素化を追加 |
