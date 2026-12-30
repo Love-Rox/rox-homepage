@@ -20,7 +20,7 @@
     "@marsidev/react-turnstile": "^1.7.0",
     "@tailwindcss/typography": "^0.5.20",
     "gray-matter": "^4.0.3",
-    "hono": "^4.13.27",
+    "hono": "^5.0.3",
     "mermaid": "^12",
     "react": "^19.3.1",
     "react-aria-components": "^1.23.0",
@@ -33,7 +33,7 @@
     "remark-github-blockquote-alert": "^2.1.1",
     "remark-html": "^16.0.1",
     "tailwindcss-react-aria-components": "^2.2.0",
-    "waku": "^1.0.0-rc.7",
+    "waku": "^1.0.0-rc.8",
     "workers-og": "^0.0.27",
     "wrangler": "^4.174.0"
   },
